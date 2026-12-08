@@ -530,8 +530,11 @@ function setHeroSlide(idx) {
 }
 
 function initHeroCarousel() {
-  document.getElementById('heroPrev').addEventListener('click', () => setHeroSlide(state.heroSlide - 1));
-  document.getElementById('heroNext').addEventListener('click', () => setHeroSlide(state.heroSlide + 1));
+  const prev = document.getElementById('heroPrev');
+  const next = document.getElementById('heroNext');
+  if (!prev || !next) return;
+  prev.addEventListener('click', () => setHeroSlide(state.heroSlide - 1));
+  next.addEventListener('click', () => setHeroSlide(state.heroSlide + 1));
   document.querySelectorAll('#heroDots .c-dot').forEach((dot) => {
     dot.addEventListener('click', () => setHeroSlide(Number(dot.dataset.dot)));
   });
@@ -913,7 +916,6 @@ function submitOrderToWhatsApp() {
 
 /* ================= INIT ================= */
 function init() {
-  initHeroCarousel();
   initAgeGate();
   renderCatalog();
   renderCartUI();
